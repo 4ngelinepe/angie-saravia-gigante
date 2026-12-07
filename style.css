@@ -99,10 +99,13 @@ body {
   left: 0;
   top: -1px;
   width: 100%;
-  height: 35%;
+  /* Short fade into the hero only — not a % of the photo (35% covered the eyes).
+     Contact (title 20px + 16px gap + 40px icons) sits above the portrait on desktop,
+     with a 32px margin. 64px stays above the eyes (~90px into the photo). */
+  height: 64px;
   z-index: 1;
-  background: rgb(19,20,22);
-background: linear-gradient(180deg, rgba(19,20,22,1) 2%, rgba(19,20,22,0.6783088235294117) 48%, rgba(255,255,255,0) 100%);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(19,20,22,1) 0%, rgba(19,20,22,0.55) 40%, rgba(19,20,22,0) 100%);
 }
 .author-portrait > img {
   max-width: 100%;
@@ -195,6 +198,23 @@ background: linear-gradient(180deg, rgba(19,20,22,1) 2%, rgba(19,20,22,0.6783088
   color: var(--color-on-secondary);
   width: fit-content;
   z-index: 2;
+  position: relative;
+}
+/* Dark-to-alpha support only behind "Let's talk" + WhatsApp/LinkedIn,
+   sized to the contact block rather than a full-width % of the photo. */
+.contact-container::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: -16px;
+  right: -24px;
+  bottom: -24px;
+  left: -24px;
+  background: radial-gradient(ellipse 120% 100% at 50% 40%,
+    rgba(19,20,22,0.92) 0%,
+    rgba(19,20,22,0.7) 42%,
+    rgba(19,20,22,0) 74%);
 }
 .contact-container > .title {
   margin: 0;
@@ -280,6 +300,24 @@ background: linear-gradient(180deg, rgba(19,20,22,1) 2%, rgba(19,20,22,0.6783088
   }
   .icons-navigation {
     flex-direction: column;
+  }
+  /* Eyes sit in the same vertical band as the stacked icons.
+     A full-width portrait band would cover them; keep only a tiny
+     top-edge blend and let .contact-container::before do the support. */
+  .author-portrait::before {
+    height: 28px;
+  }
+  .contact-container::before {
+    /* Keep the wash over the icon column; do not extend left into the eyes
+       (on ~390px the right eye sits ~10px left of "Let's talk"). */
+    top: -8px;
+    right: -16px;
+    bottom: -20px;
+    left: 20px;
+    background: radial-gradient(ellipse 90% 85% at 80% 40%,
+      rgba(19,20,22,0.92) 0%,
+      rgba(19,20,22,0.7) 38%,
+      rgba(19,20,22,0) 68%);
   }
 
   .author-info {
